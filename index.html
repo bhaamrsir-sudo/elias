@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كل عام وأنت بخير</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #000;
+    background-image:
+      linear-gradient(45deg, #0a0a0a 25%, transparent 25%),
+      linear-gradient(-45deg, #0a0a0a 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #0a0a0a 75%),
+      linear-gradient(-45deg, transparent 75%, #0a0a0a 75%);
+    background-size: 60px 60px;
+    background-position: 0 0, 0 30px, 30px -30px, -30px 0;
+    padding: 20px;
+  }
+
+  .card {
+    background: rgba(10, 10, 10, 0.92);
+    border: 1px solid #1f1f1f;
+    border-radius: 20px;
+    padding: 45px 35px;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), inset 0 0 60px rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(4px);
+    animation: fadeIn 1.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    color: #f5f5f5;
+    font-size: 1.9rem;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+  }
+
+  p {
+    color: #b8b8b8;
+    font-size: 1.1rem;
+    line-height: 2;
+    margin-bottom: 18px;
+  }
+
+  .highlight {
+    color: #e8e8e8;
+    font-weight: 600;
+  }
+
+  .divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #444, transparent);
+    margin: 25px auto;
+  }
+
+  .signature {
+    color: #7a7a7a;
+    font-size: 0.95rem;
+    margin-top: 20px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>كل عام وأنت بخير 🌙</h1>
+    <div class="divider"></div>
+
+    <p class="highlight">عساها سنة فرح وإنجازات</p>
+
+    <p>مشكور على استفقداك، وحصل خير بيننا، بس عساها خير.</p>
+
+    <p>ما تدري، يمكن لو كملنا زادت مشاكلنا!</p>
+
+    <p class="highlight">الله يسعدك بحياتك ويفتح عليك 🤍</p>
+
+    <div class="divider"></div>
+    <p class="signature">— مع أطيب التمنيات</p>
+  </div>
+</body>
+</html>

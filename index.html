@@ -3,12 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>كل عام وأنت بخير</title>
+<title>كل عام وأنت بألف خير</title>
 <style>
   * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+  }
+
+  @keyframes bgMove {
+    0% { background-position: 0 0, 0 30px, 30px -30px, -30px 0; }
+    100% { background-position: 120px 0, 120px 30px, 150px -30px, 90px 0; }
+  }
+
+  @keyframes cardBreath {
+    0%, 100% { transform: translateY(0px); box-shadow: 0 0 45px rgba(0,0,0,0.95), inset 0 0 60px rgba(255,255,255,0.02); }
+    50% { transform: translateY(-6px); box-shadow: 0 12px 55px rgba(0,0,0,1), inset 0 0 80px rgba(255,255,255,0.035); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes glowLine {
+    0%, 100% { opacity: 0.35; transform: scaleX(0.85); }
+    50% { opacity: 0.85; transform: scaleX(1); }
   }
 
   body {
@@ -24,78 +44,102 @@
       linear-gradient(45deg, transparent 75%, #0a0a0a 75%),
       linear-gradient(-45deg, transparent 75%, #0a0a0a 75%);
     background-size: 60px 60px;
-    background-position: 0 0, 0 30px, 30px -30px, -30px 0;
+    animation: bgMove 18s linear infinite alternate;
     padding: 20px;
   }
 
   .card {
-    background: rgba(10, 10, 10, 0.92);
-    border: 1px solid #1f1f1f;
-    border-radius: 20px;
-    padding: 45px 35px;
-    max-width: 560px;
+    background: rgba(8, 8, 8, 0.93);
+    border: 1px solid #222;
+    border-radius: 18px;
+    padding: 50px 38px;
+    max-width: 620px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), inset 0 0 60px rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(4px);
-    animation: fadeIn 1.2s ease;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    backdrop-filter: blur(5px);
+    animation: cardBreath 6s ease-in-out infinite, fadeUp 1.2s ease both;
   }
 
   h1 {
-    color: #f5f5f5;
-    font-size: 1.9rem;
-    margin-bottom: 25px;
+    color: #f2f2f2;
+    font-size: 1.85rem;
+    margin-bottom: 22px;
     letter-spacing: 1px;
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
-  }
-
-  p {
-    color: #b8b8b8;
-    font-size: 1.1rem;
-    line-height: 2;
-    margin-bottom: 18px;
-  }
-
-  .highlight {
-    color: #e8e8e8;
     font-weight: 600;
+    text-shadow: 0 0 18px rgba(255,255,255,0.12);
+    animation: fadeUp 1s ease 0.2s both;
   }
 
   .divider {
-    width: 80px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #444, transparent);
-    margin: 25px auto;
+    width: 90px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #666, transparent);
+    margin: 24px auto 32px;
+    animation: glowLine 4s ease-in-out infinite;
   }
 
-  .signature {
-    color: #7a7a7a;
-    font-size: 0.95rem;
-    margin-top: 20px;
-    font-style: italic;
+  .message p {
+    color: #c2c2c2;
+    font-size: 1.08rem;
+    line-height: 2.15;
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+  }
+
+  .message p:nth-child(1) { animation-delay: 0.5s; }
+  .message p:nth-child(2) { animation-delay: 0.9s; }
+  .message p:nth-child(3) { animation-delay: 1.3s; }
+  .message p:nth-child(4) { animation-delay: 1.7s; }
+  .message p:nth-child(5) { animation-delay: 2.1s; }
+
+  .closing {
+    color: #e4e4e4;
+    font-weight: 600;
+    font-size: 1.12rem;
+    margin-top: 26px;
+  }
+
+  .signature-box {
+    margin-top: 36px;
+    padding-top: 22px;
+    border-top: 1px solid #1c1c1c;
+    opacity: 0;
+    animation: fadeUp 1s ease 2.5s forwards;
+  }
+
+  .signature-label {
+    color: #777;
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .signature-name {
+    color: #f5f5f5;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.15);
   }
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>كل عام وأنت بخير 🌙</h1>
+  <main class="card">
+    <h1>كل عام وأنت بألف خير</h1>
     <div class="divider"></div>
 
-    <p class="highlight">عساها سنة فرح وإنجازات</p>
+    <div class="message">
+      <p>وشكراً على مشاعرك الطيبة ودعواتك الحلوة.</p>
+      <p>أقدّر كل كلمة قلتها، وأتمنى لك من كل قلبي سنة كلها خير ونجاح، وأن يوفقك ربي في دراستك ومستقبلك، وييسر لك أمورك، ويحقق لك ما في نفسك.</p>
+      <p>أتمنى لك كل خير وأحفظ لك ذكرى الأيام الحلوة التي عشناها، بس أشوف كل واحد يكمل طريقه، تعرف أنني لا أشيل بقلبي إلا كل خير.</p>
+      <p class="closing">دمت بخير، وكل عام وأنت بألف خير.</p>
+    </div>
 
-    <p>مشكور على استفقداك، وحصل خير بيننا، بس عساها خير.</p>
-
-    <p>ما تدري، يمكن لو كملنا زادت مشاكلنا!</p>
-
-    <p class="highlight">الله يسعدك بحياتك ويفتح عليك 🤍</p>
-
-    <div class="divider"></div>
-    <p class="signature">— مع أطيب التمنيات</p>
-  </div>
+    <div class="signature-box">
+      <div class="signature-label">أخوك في الله</div>
+      <div class="signature-name">بهاء</div>
+    </div>
+  </main>
 </body>
 </html>
